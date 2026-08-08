@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis Tareas</title>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4f7fae">
+
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mis Tareas">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <h1>Mis Tareas</h1>
+
+    <div class="add-task">
+      <input type="text" id="task-input" placeholder="Escribe una tarea..." autocomplete="off">
+      <input type="date" id="task-date-input" aria-label="Fecha de la tarea">
+      <button type="button" id="add-btn">Agregar</button>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" id="clear-completed-btn" class="clear-completed-btn" hidden>Eliminar completadas</button>
+    </div>
+
+    <ul class="task-list" id="task-list"></ul>
+    <p class="empty-state" id="empty-state">No tienes tareas todavía.</p>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>
