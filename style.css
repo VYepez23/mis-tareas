@@ -46,6 +46,7 @@ h1 {
   top: 0;
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   gap: 10px;
   padding: 12px;
   background: var(--surface);
@@ -79,8 +80,23 @@ h1 {
   color: var(--text-muted);
 }
 
-#task-date-input {
+.date-field {
   flex: 1 1 140px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.date-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-left: 2px;
+}
+
+#task-date-input {
+  width: 100%;
   min-width: 0;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -155,12 +171,12 @@ h1 {
 
 .task-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
   background: var(--surface);
   border-radius: 14px;
   box-shadow: var(--shadow);
-  padding: 14px 16px;
+  padding: 12px 12px 12px 16px;
   min-height: 56px;
   animation: task-in 0.18s ease;
   transition: background-color 0.2s ease, opacity 0.2s ease;
@@ -175,7 +191,6 @@ h1 {
   flex: 0 0 auto;
   width: 44px;
   height: 44px;
-  margin: -10px 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -197,7 +212,6 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding-top: 4px;
 }
 
 .task-text {
@@ -220,6 +234,87 @@ h1 {
 .task-row.completed .task-date {
   color: var(--text-muted);
   opacity: 0.8;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-btn:hover {
+  background: var(--bg);
+}
+
+.edit-btn:hover {
+  color: var(--accent);
+}
+
+.delete-btn:hover {
+  color: var(--danger);
+  background: rgba(var(--danger-rgb), 0.1);
+}
+
+.edit-text-input,
+.edit-date-input {
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.edit-text-input:focus,
+.edit-date-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
+}
+
+.save-btn {
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.save-btn:hover {
+  background: var(--accent-hover);
+}
+
+.save-btn:active {
+  transform: scale(0.97);
 }
 
 .empty-state {

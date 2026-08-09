@@ -1,9 +1,9 @@
-const CACHE_NAME = 'mis-tareas-v5';
+const CACHE_NAME = 'mis-tareas-v7';
 const APP_SHELL = [
   './',
   './index.html',
-  './style.css',
-  './app.js',
+  './style.css?v=7',
+  './app.js?v=7',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'

@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Mis Tareas">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <div class="page">
@@ -22,7 +22,10 @@
 
     <div class="add-task">
       <input type="text" id="task-input" placeholder="Escribe una tarea..." autocomplete="off">
-      <input type="date" id="task-date-input" aria-label="Fecha de la tarea">
+      <div class="date-field">
+        <label for="task-date-input">Fecha límite</label>
+        <input type="date" id="task-date-input" placeholder="Fecha límite" aria-label="Fecha límite">
+      </div>
       <button type="button" id="add-btn">Agregar</button>
     </div>
 
@@ -34,7 +37,7 @@
     <p class="empty-state" id="empty-state">No tienes tareas todavía.</p>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=7"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
