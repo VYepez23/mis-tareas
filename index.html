@@ -14,17 +14,37 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Mis Tareas">
 
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <div class="page">
     <h1>Mis Tareas</h1>
 
+    <div class="projects-section">
+      <div class="project-tabs" id="project-tabs"></div>
+      <div class="add-project">
+        <input type="text" id="project-input" placeholder="Nombre del proyecto..." autocomplete="off">
+        <button type="button" id="add-project-btn">Crear proyecto</button>
+      </div>
+    </div>
+
     <div class="add-task">
       <input type="text" id="task-input" placeholder="Escribe una tarea..." autocomplete="off">
-      <div class="date-field">
+      <div class="field-group">
         <label for="task-date-input">Fecha límite</label>
         <input type="date" id="task-date-input" placeholder="Fecha límite" aria-label="Fecha límite">
+      </div>
+      <div class="field-group">
+        <label for="task-project-select">Proyecto</label>
+        <select id="task-project-select"></select>
+      </div>
+      <div class="field-group field-group-priority">
+        <label for="task-priority-select">Prioridad</label>
+        <select id="task-priority-select">
+          <option value="high">Alta</option>
+          <option value="medium" selected>Media</option>
+          <option value="low">Baja</option>
+        </select>
       </div>
       <button type="button" id="add-btn">Agregar</button>
     </div>
@@ -37,7 +57,7 @@
     <p class="empty-state" id="empty-state">No tienes tareas todavía.</p>
   </div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

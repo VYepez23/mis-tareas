@@ -12,6 +12,9 @@
   --accent-hover: #3f6a90;
   --danger: #c1705f;
   --danger-rgb: 193, 112, 95;
+  --priority-high: #e5484d;
+  --priority-medium: #e2a63e;
+  --priority-low: #3ba55d;
   --border: #e7e9ee;
   --shadow: 0 1px 3px rgba(30, 34, 48, 0.06), 0 1px 2px rgba(30, 34, 48, 0.04);
 }
@@ -70,8 +73,7 @@ h1 {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-#task-input:focus,
-#task-date-input:focus {
+#task-input:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
 }
@@ -80,7 +82,7 @@ h1 {
   color: var(--text-muted);
 }
 
-.date-field {
+.field-group {
   flex: 1 1 140px;
   min-width: 0;
   display: flex;
@@ -88,14 +90,20 @@ h1 {
   gap: 4px;
 }
 
-.date-field label {
+.field-group label {
   font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
   padding-left: 2px;
 }
 
-#task-date-input {
+.field-group-priority {
+  flex-basis: 110px;
+}
+
+#task-date-input,
+#task-project-select,
+#task-priority-select {
   width: 100%;
   min-width: 0;
   border: 1px solid var(--border);
@@ -106,7 +114,15 @@ h1 {
   color: var(--text);
   background: var(--bg);
   outline: none;
+  cursor: pointer;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#task-date-input:focus,
+#task-project-select:focus,
+#task-priority-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
 }
 
 #add-btn {
@@ -129,6 +145,99 @@ h1 {
 }
 
 #add-btn:active {
+  transform: scale(0.97);
+}
+
+.projects-section {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.project-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.project-tabs:empty {
+  margin-bottom: 0;
+}
+
+.project-tab {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 16px;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.project-tab:hover {
+  border-color: var(--accent);
+}
+
+.project-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.add-project {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#project-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0 16px;
+  height: 44px;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#project-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
+}
+
+#project-input::placeholder {
+  color: var(--text-muted);
+}
+
+#add-project-btn {
+  flex: 0 0 auto;
+  border: none;
+  border-radius: 12px;
+  padding: 0 18px;
+  height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--accent);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+#add-project-btn:hover {
+  background: var(--accent-hover);
+}
+
+#add-project-btn:active {
   transform: scale(0.97);
 }
 
@@ -175,16 +284,33 @@ h1 {
   gap: 8px;
   background: var(--surface);
   border-radius: 14px;
+  border-left: 4px solid transparent;
   box-shadow: var(--shadow);
-  padding: 12px 12px 12px 16px;
+  padding: 12px 12px 12px 14px;
   min-height: 56px;
   animation: task-in 0.18s ease;
   transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
+.task-row.priority-high {
+  border-left-color: var(--priority-high);
+}
+
+.task-row.priority-medium {
+  border-left-color: var(--priority-medium);
+}
+
+.task-row.priority-low {
+  border-left-color: var(--priority-low);
+}
+
 .task-row.completed {
   background: rgba(255, 255, 255, 0.5);
   opacity: 0.6;
+}
+
+.task-row[hidden] {
+  display: none;
 }
 
 .checkbox-wrap {
@@ -226,6 +352,13 @@ h1 {
   color: var(--text-muted);
 }
 
+.task-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .task-date {
   font-size: 14px;
   color: var(--text-muted);
@@ -234,6 +367,33 @@ h1 {
 .task-row.completed .task-date {
   color: var(--text-muted);
   opacity: 0.8;
+}
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.priority-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.priority-dot-high {
+  background: var(--priority-high);
+}
+
+.priority-dot-medium {
+  background: var(--priority-medium);
+}
+
+.priority-dot-low {
+  background: var(--priority-low);
 }
 
 .task-actions {
@@ -275,8 +435,7 @@ h1 {
   background: rgba(var(--danger-rgb), 0.1);
 }
 
-.edit-text-input,
-.edit-date-input {
+.edit-text-input {
   width: 100%;
   height: 38px;
   border: 1px solid var(--border);
@@ -289,8 +448,31 @@ h1 {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.edit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.edit-date-input,
+.edit-priority-select {
+  flex: 1 1 130px;
+  min-width: 0;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
 .edit-text-input:focus,
-.edit-date-input:focus {
+.edit-date-input:focus,
+.edit-priority-select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
 }
